@@ -1,0 +1,28 @@
+<% include partials/header %>
+
+<h3>Edit Restaurant:</h3>
+
+<form method="POST" action="/restaurant/update/<%= restaurant._id %>" enctype="multipart/form-data">
+<input type="hidden" name="_method" value="PUT">
+<input type="hidden" name="_rev" value="<%= restaurant._rev %>">
+
+<label>* Name:</label><br>
+<input type="text" name="name" value="<%= restaurant.name %>" required><br>
+
+<label>Food Type:</label><br>
+<input type="text" name="food_type" value="<%= restaurant.food_type %>"><br>
+
+<label>Phone Number:</label><br>
+<input type="text" name="phonenumber" value="<%= restaurant.phonenumber %>"><br>
+
+<label>* Website:</label><br>
+<input type="text" size="50" name="website" value="<%= restaurant.website %>" required><br>
+<label>Restaurant Review:</label><br>
+<input type="file" name="review"><br>
+<br>
+<input type="submit" value="Update">
+<a href="/">Cancel</a>
+
+</form>
+
+<% include partials/footer %>
